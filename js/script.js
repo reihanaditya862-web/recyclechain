@@ -1222,6 +1222,7 @@ function showView(name, moveFocus) {
   if (name === "profil") fillProfileForm();
   if (name === "riwayat") renderWeeklyChart(Boolean(moveFocus));
   if (name === "lokasi") openMap();
+  if (name === "beranda") playLogoIntro();
 
   topbarTitle.textContent = VIEWS[name];
   closeSidebar();
@@ -1252,6 +1253,13 @@ document.addEventListener("click", function(event) {
 
   goTo(name);
 });
+
+// Logo di kiri atas keluar dari berliannya setiap kali masuk ke Beranda (lihat .logo.is-intro)
+function playLogoIntro() {
+  const logo = document.querySelector(".sidebar .logo");
+  if (!logo || reducedMotion.matches || logo.classList.contains("is-intro")) return;
+  replayClass(logo, "is-intro", 1900);
+}
 
 function goTo(name) {
   if (location.hash.slice(1) === name) {

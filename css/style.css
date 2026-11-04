@@ -120,7 +120,6 @@ svg use { pointer-events: none; }
   width: 28px;
   height: 28px;
   flex: none;
-  color: var(--accent);
 }
 
 .nav {
@@ -2183,15 +2182,63 @@ select.input {
   letter-spacing: -0.01em;
 }
 
-/* Wordmark: "Recycle" warna teks, "Chain" hijau */
-.wordmark {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+/* Logo: "Recycle" + berlian rantai + "Chain". Ketiganya dipotong dari tinggi
+   yang sama (62 satuan) agar sejajar; lebar dihitung dari tinggi logo. */
+:root { --logo-green: #4cc38a; }
+
+.brand-mark { color: var(--logo-green); }
+
+.logo {
+  --logo-h: 28px;
+  display: inline-flex;
+  flex: none;
+  height: var(--logo-h);
 }
 
-.wordmark span { color: var(--accent); }
+.logo svg { height: var(--logo-h); max-width: none; }
+.logo-recycle svg { width: calc(var(--logo-h) * 184 / 62); }
+.logo-chain svg { width: calc(var(--logo-h) * 122 / 62); }
+
+/* Berlian di atas teks; berputar di titik tengahnya, bukan tengah kotaknya */
+.logo-mark { position: relative; z-index: 1; transform-origin: 49% 60.5%; }
+.logo-mark .brand-mark { width: calc(var(--logo-h) * 48 / 62); height: var(--logo-h); transform-origin: 49% 60.5%; }
+
+/* "Chain" disembunyikan di balik berlian sampai keluar ke kanan */
+.logo-chain {
+  overflow: hidden;
+  margin-left: calc(var(--logo-h) * -24 / 62);
+  padding-left: calc(var(--logo-h) * 24 / 62);
+}
+
+.auth-intro .logo { --logo-h: 32px; }
+
+/* Masuk ke Beranda: berlian muncul di kiri, menggelinding ke kanan sambil
+   memunculkan "Recycle" di belakangnya, lalu "Chain" keluar dari balik berlian. */
+.logo.is-intro .logo-mark { animation: logo-roll 1300ms var(--ease-out) both; }
+.logo.is-intro .logo-recycle { animation: logo-reveal 1300ms var(--ease-out) both; }
+.logo.is-intro .logo-chain svg { animation: logo-chain-out 700ms var(--ease-out) 1150ms both; }
+
+@keyframes logo-roll {
+  0% { transform: translateX(calc(var(--logo-h) * -184 / 62)) rotate(-120deg) scale(0); }
+  30% { transform: translateX(calc(var(--logo-h) * -184 / 62)) rotate(0deg) scale(1); }
+  100% { transform: translateX(0) rotate(360deg) scale(1); }
+}
+
+@keyframes logo-reveal {
+  0%, 30% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes logo-chain-out {
+  from { transform: translateX(calc(-100% - var(--logo-h) * 24 / 62)); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo.is-intro .logo-mark,
+  .logo.is-intro .logo-recycle,
+  .logo.is-intro .logo-chain svg { animation: none; }
+}
 
 @media (max-width: 640px) {
   .title-row h1 { font-size: 26px; line-height: 32px; }

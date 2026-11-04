@@ -92,6 +92,33 @@ function fillWrapped(context, text, x, y, maxWidth, lineHeight) {
   return y + lineHeight;
 }
 
+// Logo dari sprite SVG yang sama dengan sidebar (satuan 62 tinggi, lihat .logo di CSS)
+function drawLogo(context, x, y, height) {
+  const pathOf = (selector) => new Path2D(document.querySelector(selector).getAttribute("d"));
+  context.save();
+  context.translate(x, y);
+  context.scale(height / 62, height / 62);
+  context.fillStyle = "#ffffff";
+  context.fill(pathOf("#wm-recycle path"));
+  context.translate(232, 0);
+  context.fill(pathOf("#wm-chain path"));
+
+  // Berlian: kotak membulat diputar 45 derajat, rantai putih di tengahnya
+  context.translate(-24.5, 37.5);
+  context.save();
+  context.rotate(Math.PI / 4);
+  context.beginPath();
+  context.roundRect(-17.97, -17.97, 35.94, 35.94, 6.04);
+  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--logo-green").trim() || "#4cc38a";
+  context.fill();
+  context.restore();
+  context.scale(1.15, 1.15);
+  context.translate(-12, -12);
+  context.fillStyle = "#ffffff";
+  context.fill(pathOf("#mark path"));
+  context.restore();
+}
+
 async function drawShareCard() {
   const totals = summarize();
   const level = levelInfo(totals.weighedKg);
@@ -130,13 +157,7 @@ async function drawShareCard() {
     context.restore();
   }
 
-  // Wordmark
-  context.textBaseline = "alphabetic";
-  context.font = `800 60px ${display}`;
-  context.fillStyle = "#ffffff";
-  context.fillText("Recycle", pad, 150);
-  context.fillStyle = "#a6e8c5";
-  context.fillText("Chain", pad + context.measureText("Recycle").width, 150);
+  drawLogo(context, pad, 100, 60);
 
   // Foto atau inisial
   const avatarY = 230;
